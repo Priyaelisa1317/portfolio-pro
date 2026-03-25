@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priya | Portfolio Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #bb86fc; /* Neon Purple */
+      --secondary: #03dac6; /* Teal */
+      --bg: #0f172a; /* Deep Dark Blue */
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: #e2e8f0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animated Background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
+      z-index: -1;
+    }
+
+    /* Modern Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.2rem 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(15px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav .logo {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 500;
+      font-size: 0.85rem;
+      transition: 0.3s;
+      text-transform: uppercase;
+    }
+
+    nav a:hover { color: var(--secondary); }
+
+    /* Hero Section */
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    header p.tagline {
+      font-size: 1.1rem;
+      letter-spacing: 5px;
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    header p.intro {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      background: linear-gradient(to right, #fff, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    header p.subtitle {
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 8rem 10%;
+      max-width: 1400px;
+      margin: auto;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 3.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: var(--primary);
+      margin: 15px auto;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 3rem;
+      transition: 0.4s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Grid Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+    }
+
+    /* Projects Detailed List */
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .project-card h3 { color: var(--secondary); font-size: 1.5rem; }
+    
+    .project-card ul {
+      list-style: none;
+      color: var(--text-muted);
+    }
+
+    .project-card li {
+      margin-bottom: 0.8rem;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .project-card li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+    }
+
+    /* Skill Tags */
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 1rem;
+    }
+
+    .skill-tag {
+      background: rgba(187, 134, 252, 0.1);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 5px 15px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+    }
+
+    /* Education & Certs */
+    .edu-item { margin-bottom: 2rem; border-left: 2px solid var(--primary); padding-left: 1.5rem; }
+    .edu-item h4 { color: #fff; font-size: 1.2rem; }
+    .edu-item span { color: var(--secondary); font-size: 0.9rem; }
+
+    /* Contact Button */
+    .btn-contact {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 1.2rem 3rem;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      color: #000;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    footer {
+      text-align: center;
+      padding: 4rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      section { padding: 4rem 5%; }
+      header h1 { font-size: 4rem; }
+    }
+    
+    .profile-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--primary);
+      box-shadow: 0 0 20px rgba(187, 134, 252, 0.3);
+      margin-bottom: 1rem;
+    }
+    
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">PRIYA.ENG</div>
+    <div>
+      <a href="#about">About</a>
+      <a href="#skills">Expertise</a>
+      <a href="#projects">Work</a>
+      <a href="#certifications">Training</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header>
+    <p class="tagline">CRAFTING NEXT-GEN WEB EXPERIENCES</p>
+    <p class="intro">Bridging aeronautical precision with digital innovation to create seamless user experiences.</p>
+    <h1>PRIYA</h1>
+    <p class="subtitle">Full Stack Developer | B.E. Aeronautical Engineer</p>
+    <a href="#projects" class="btn-contact">Explore Portfolio</a>
+  </header>
+
+  <section id="about">
+    <div class="glass-card">
+      <h2>Professional Profile</h2>
+      <p style="font-size: 1.1rem; color: #cbd5e1; text-align: justify;">
+        I am a highly poised and dedicated professional with a unique blend of analytical rigor from <strong>Aeronautical Engineering</strong> and creative problem-solving in <strong>Web Development</strong>. 
+        With a GPA of 74% from PSN College of Engineering, I have transitioned my focus into building robust digital architectures. 
+        I specialize in developing responsive, accessible, and performant websites using modern technologies like Python, Django, and SQL. 
+        My goal is to apply engineering principles to software development to create seamless user experiences.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Technical Expertise</h2>
+    <div class="grid">
+      <div class="glass-card">
+        <h3 style="color: var(--primary);">Backend Development</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">Building the logic and database structures that power applications.</p>
+        <div class="skill-list">
+          <span class="skill-tag">Python (Django)</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">API Design</span>
+          <span class="skill-tag">OOP Concepts</span>
+        </div>
+      </div>
+      <div class="glass-card">
+        <h3 style="color: var(--secondary);">Frontend Engineering</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">Designing interactive, responsive, and user-centric interfaces.</p>
+        <div class="skill-list">
+          <span class="skill-tag">HTML5</span>
+          <span class="skill-tag">CSS3 (Modern UI)</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">Responsive Design</span>
+        </div>
+      </div>
+      <div class="glass-card">
+        <h3 style="color: var(--primary);">Engineering & Hardware</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">Leveraging hardware-software integration and engineering logic.</p>
+        <div class="skill-list">
+          <span class="skill-tag">Arduino</span>
+          <span class="skill-tag">IoT Systems</span>
+          <span class="skill-tag">RF Technology</span>
+          <span class="skill-tag">Analytical Design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Featured Work</h2>
+    <div class="grid">
+      <div class="glass-card project-card">
+        <span style="color: var(--primary); font-size: 0.8rem; font-weight: 600;">WEB APPLICATION</span>
+        <h3>Tour Travel Booking Website</h3>
+        <ul>
+          <li>Developed a comprehensive travel booking platform using <strong>Python (Django)</strong>.</li>
+          <li>Implemented secure user login, registration, and profile management.</li>
+          <li>Designed a dynamic booking system with real-time database updates.</li>
+          <li>Crafted a responsive UI using HTML, CSS, and JavaScript for seamless device compatibility.</li>
+        </ul>
+      </div>
+
+      <div class="glass-card project-card">
+        <span style="color: var(--primary); font-size: 0.8rem; font-weight: 600;">BACKEND SYSTEM</span>
+        <h3>Banking System (Python)</h3>
+        <ul>
+          <li>Built a console-based application simulating real-world banking operations.</li>
+          <li>Features include secure account creation, PIN authentication, and balance management.</li>
+          <li>Implemented transaction history tracking for deposits and withdrawals.</li>
+          <li>Utilized <strong>Object-Oriented Programming (OOP)</strong> for scalable and clean code.</li>
+        </ul>
+      </div>
+
+      <div class="glass-card project-card">
+        <span style="color: var(--primary); font-size: 0.8rem; font-weight: 600;">HARDWARE / IOT</span>
+        <h3>RF Based Black Box System</h3>
+        <ul>
+          <li>Engineered an <strong>Arduino-based</strong> system to automate data reporting to control rooms.</li>
+          <li>Utilized RF (Radio Frequency) technology for long-distance wireless data transmission.</li>
+          <li>Designed to enhance safety monitoring in critical environments.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <h2>Training & Education</h2>
+    <div class="grid">
+      <div class="glass-card">
+        <h3 style="color: var(--secondary); margin-bottom: 1.5rem;">Certifications</h3>
+        <div class="edu-item">
+          <h4>Full Stack Web Development</h4>
+          <span>Aruvi Institute of Learning, Tenkasi | 2025</span>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 5px;">Specialized in HTML, CSS, JavaScript, Python (Django), and SQL database management.</p>
+        </div>
+      </div>
+      <div class="glass-card">
+        <h3 style="color: var(--secondary); margin-bottom: 1.5rem;">Academic Background</h3>
+        <div class="edu-item">
+          <h4>B.E. Aeronautical Engineering</h4>
+          <span>PSN College of Engineering | GPA: 74%</span>
+        </div>
+        <div class="edu-item">
+          <h4>Higher Secondary (HSC)</h4>
+          <span>Govt Higher Secondary School | GPA: 61%</span>
+        </div>
+        <div class="edu-item">
+          <h4>SSLC</h4>
+          <span>Govt Higher Secondary School | GPA: 81%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="text-align: center;">
+    <div class="glass-card" style="max-width: 800px; margin: auto;">
+      <h2>Let's Connect</h2>
+      <p style="color: var(--text-muted); margin-bottom: 2rem;">I am currently open to opportunities in Full Stack Development and Software Engineering.</p>
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); text-align: left; gap: 1rem;">
+        <div>
+          <p style="font-size: 0.8rem; color: var(--primary);">EMAIL</p>
+          <p>priyapandi1729@gmail.com</p>
+        </div>
+        <div>
+          <p style="font-size: 0.8rem; color: var(--primary);">PHONE</p>
+          <p>+91 8344664372</p>
+        </div>
+        <div>
+          <p style="font-size: 0.8rem; color: var(--primary);">LOCATION</p>
+          <p>Tamil Nadu, India</p>
+        </div>
+        <div>
+          <p style="font-size: 0.8rem; color: var(--primary);">LINKEDIN</p>
+          <p><a href="https://www.linkedin.com/in/priya-pandi-935438369" target="_blank">in/priya-pandi-935438369</a></p>
+        </div>
+        <div>
+          <p style="font-size: 0.8rem; color: var(--primary);">GITHUB</p>
+          <p><a href="https://github.com/priyapandi1317" target="_blank">priyapandi1317</a></p>
+        </div>
+      </div>
+      <a href="mailto:priyapandi1729@gmail.com" class="btn-contact">Send Direct Message</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Priya | Built with Engineering Precision & Code</p>
+  </footer>
+
+</body>
+</html>
